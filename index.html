@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeskBook – Arbeitsplatz buchen</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🏢</span>
+      <span class="brand-name">DeskBook</span>
+    </div>
+    <div class="user-box">
+      <label for="userName">Dein Name</label>
+      <input type="text" id="userName" placeholder="z. B. Alex Müller" autocomplete="off" />
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <h2>Datum wählen</h2>
+      <div class="date-nav">
+        <button id="prevDay" aria-label="Vorheriger Tag">‹</button>
+        <input type="date" id="datePicker" />
+        <button id="nextDay" aria-label="Nächster Tag">›</button>
+      </div>
+      <div class="quick-dates" id="quickDates"></div>
+
+      <h2>Legende</h2>
+      <ul class="legend">
+        <li><span class="dot free"></span> Frei</li>
+        <li><span class="dot mine"></span> Von dir gebucht</li>
+        <li><span class="dot taken"></span> Belegt</li>
+      </ul>
+
+      <h2>Deine Buchungen</h2>
+      <ul id="myBookings" class="my-bookings">
+        <li class="empty">Noch keine Buchungen</li>
+      </ul>
+    </section>
+
+    <section class="panel floorplan-wrap">
+      <div class="floorplan-header">
+        <h2 id="floorplanDate">Grundriss – heute</h2>
+        <span class="hint">Klicke auf einen freien Platz zum Buchen</span>
+      </div>
+      <div class="floorplan" id="floorplan">
+        <div class="room room-alpha"><span>Meetingraum Alpha</span></div>
+        <div class="room room-beta"><span>Meetingraum Beta</span></div>
+        <div class="room room-lounge"><span>Küche / Lounge</span></div>
+
+        <div class="zone-label zone-window">Fensterseite</div>
+        <div class="zone-label zone-middle">Mittelinsel</div>
+        <div class="zone-label zone-quiet">Ruhezone</div>
+
+        <div id="desks"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
